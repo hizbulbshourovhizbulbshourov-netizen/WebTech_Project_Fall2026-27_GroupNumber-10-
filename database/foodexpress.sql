@@ -1,0 +1,70 @@
+CREATE DATABASE IF NOT EXISTS foodexpress;
+USE foodexpress;
+
+CREATE TABLE IF NOT EXISTS admin (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    fullname VARCHAR(100) NOT NULL,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    phone VARCHAR(20) NOT NULL,
+    empid VARCHAR(30) NOT NULL,
+    department VARCHAR(30) NOT NULL,
+    joindate DATE NOT NULL,
+    access_level VARCHAR(20) NOT NULL,
+    permissions VARCHAR(255) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    filename VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS customer (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    fullname VARCHAR(100) NOT NULL,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    phone VARCHAR(20) NOT NULL,
+    gender VARCHAR(10) NOT NULL,
+    address TEXT NOT NULL,
+    payment_method VARCHAR(20) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS restaurant_owner (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ownername VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    phone VARCHAR(20) NOT NULL,
+    nid VARCHAR(20) NOT NULL,
+    restaurant_name VARCHAR(100) NOT NULL,
+    cuisine VARCHAR(30) NOT NULL,
+    services VARCHAR(100) NOT NULL,
+    area VARCHAR(30) NOT NULL,
+    open_time TIME NOT NULL,
+    close_time TIME NOT NULL,
+    min_order INT NOT NULL DEFAULT 0,
+    logo VARCHAR(255) NOT NULL,
+    payout_method VARCHAR(20) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS delivery_man (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    fullname VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    phone VARCHAR(20) NOT NULL,
+    dob DATE NOT NULL,
+    gender VARCHAR(10) NOT NULL,
+    nid VARCHAR(20) NOT NULL,
+    photo VARCHAR(255) NOT NULL,
+    vehicle VARCHAR(20) NOT NULL,
+    plate VARCHAR(30) NULL,
+    license VARCHAR(30) NULL,
+    area VARCHAR(30) NOT NULL,
+    shift VARCHAR(20) NOT NULL,
+    experience INT NOT NULL DEFAULT 0,
+    emergency_contact VARCHAR(20) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
